@@ -4,7 +4,9 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"strconv"
+	"strings"
 
 	"gamma-encryption/internal/cipher"
 	"gamma-encryption/internal/fileio"
@@ -43,7 +45,16 @@ func main() {
 	dataToFile = append(dataToFile, saltBytes...)
 	dataToFile = append(dataToFile, encrypted...)
 
-	err = fileio.WriteDataToFile(*filePath+".enc", dataToFile)
+	dir := filepath.Dir(*filePath)
+	originalFileName := filepath.Base(*filePath)
+	ext := filepath.Ext(originalFileName)
+	baseName := strings.TrimSuffix(originalFileName, ext)
+
+	newBaseName := baseName + "_enc"
+
+	outputFilePath := filepath.Join(dir, newBaseName+ext)
+
+	err = fileio.WriteDataToFile(outputFilePath, dataToFile)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "failed to write encrypted data to file: %v", err)
 		os.Exit(1)
