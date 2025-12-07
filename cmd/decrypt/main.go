@@ -22,9 +22,6 @@ func main() {
 
 	salt, encryptedData := parseData(data)
 
-	fmt.Println("encrypted data len:", len(encryptedData))
-	fmt.Println("salt len:", len(salt))
-
 	decryptedData, err := cipher.Decrypt(encryptedData, salt)
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error decrypting data: %v\n", err)
