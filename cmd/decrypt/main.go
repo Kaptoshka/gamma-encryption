@@ -20,7 +20,10 @@ func main() {
 		os.Exit(1)
 	}
 
-	salt, encryptedData := parseSalt(data)
+	salt, encryptedData := parseData(data)
+
+	fmt.Println("encrypted data len:", len(encryptedData))
+	fmt.Println("salt len:", len(salt))
 
 	decryptedData, err := cipher.Decrypt(encryptedData, salt)
 	if err != nil {
@@ -31,7 +34,7 @@ func main() {
 	fmt.Printf("Расшифрованный текст:%s\nСоль:%s", string(decryptedData), string(salt))
 }
 
-func parseSalt(data []byte) ([]byte, []byte) {
+func parseData(data []byte) ([]byte, []byte) {
 	var i int
 	var saltLenStr string
 	for i = range len(data) {
